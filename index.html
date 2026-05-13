@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地图标记工坊</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <p class="eyebrow">Map Mark Studio</p>
+        <h1>地图标记工坊</h1>
+        <p class="subtitle">导入地图、图标与注释，在同一个项目里整理多张战斗地图。</p>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>页面</h2>
+          <button id="addPageBtn" type="button" class="button small">新建</button>
+        </div>
+        <div id="pageList" class="page-list"></div>
+        <div class="page-actions">
+          <button id="duplicatePageBtn" type="button" class="button ghost">复制当前页</button>
+          <button id="deletePageBtn" type="button" class="button ghost danger">删除当前页</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>图标库</h2>
+          <button id="importIconsBtnSide" type="button" class="button small">导入</button>
+        </div>
+        <div id="iconLibrary" class="icon-library"></div>
+        <p class="hint">点击图标后，在地图上单击即可放置；已放置的图标可继续拖动和改名。</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>属性</h2>
+          <button id="deleteSelectedBtn" type="button" class="button ghost">删除选中</button>
+        </div>
+        <div id="inspector" class="inspector"></div>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="tool-row">
+          <button id="importBackgroundBtn" type="button" class="button">导入地图</button>
+          <button id="importIconsBtnTop" type="button" class="button">导入图标</button>
+          <button type="button" class="button tool-button" data-tool="select">选择</button>
+          <button type="button" class="button tool-button" data-tool="text">文字</button>
+          <button type="button" class="button tool-button" data-tool="arrow">箭头</button>
+        </div>
+
+        <div class="tool-row compact">
+          <button id="fitViewBtn" type="button" class="button ghost">适应窗口</button>
+          <button id="zoomOutBtn" type="button" class="button ghost icon-button">-</button>
+          <span id="zoomLabel" class="zoom-label">100%</span>
+          <button id="zoomInBtn" type="button" class="button ghost icon-button">+</button>
+          <button id="exportBtn" type="button" class="button accent">导出 PNG</button>
+        </div>
+      </header>
+
+      <div class="statusbar">
+        <span id="statusText">准备就绪</span>
+      </div>
+
+      <section class="stage-area">
+        <div id="stageViewport" class="stage-viewport">
+          <svg id="boardSvg" xmlns="http://www.w3.org/2000/svg" aria-label="地图编辑区"></svg>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <input id="backgroundInput" type="file" accept="image/*" hidden>
+  <input id="iconInput" type="file" accept="image/*" multiple hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>
